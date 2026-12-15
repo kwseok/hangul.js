@@ -85,7 +85,11 @@ formatNumber(0)            // '영'
 formatNumber(12345)        // '일만이천삼백사십오'
 formatNumber(12345, ' ')   // '일만 이천삼백사십오'
 formatNumber(100000000)    // '일억'
+formatNumber('100000000000000000000') // '일해'
+formatNumber(10n ** 20n)   // '일해' (bigint 지원)
 ```
+
+`Number.MAX_SAFE_INTEGER`보다 큰 수는 문자열이나 bigint로 전달하세요. 단위는 무량대수(10^68)까지 지원하고, 범위를 넘거나 0 이상의 정수가 아니면 입력을 그대로 반환합니다.
 
 ### default export
 
@@ -103,10 +107,13 @@ hangul.formatNumber(123)    // formatNumber
 
 ## 개발
 
+개발 도구(tsup 9, vitest 5)는 Node.js 22.18 이상이 필요합니다. 빌드된 패키지는 Node.js 18 이상에서 동작합니다.
+
 ```bash
 pnpm install    # 의존성 설치
 pnpm run build  # 빌드
 pnpm run test   # 테스트
+pnpm run typecheck # 타입 검사
 pnpm run dev    # watch 모드
 ```
 
