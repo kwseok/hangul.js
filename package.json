@@ -21,6 +21,7 @@
   "files": [
     "dist"
   ],
+  "sideEffects": false,
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -31,7 +32,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stonexx/hangul.js.git"
+    "url": "git+https://github.com/kwseok/hangul.js.git"
   },
   "keywords": [
     "hangul",
@@ -41,13 +42,13 @@
   "author": "Kiwon Seok",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/stonexx/hangul.js/issues"
+    "url": "https://github.com/kwseok/hangul.js/issues"
   },
-  "homepage": "https://github.com/stonexx/hangul.js#readme",
+  "homepage": "https://github.com/kwseok/hangul.js#readme",
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "^5.7.0",
-    "vitest": "^4.0.18"
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=18"
