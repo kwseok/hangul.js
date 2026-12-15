@@ -1,6 +1,6 @@
 {
   "name": "hangul.js",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Hangul JavaScript Utility",
   "type": "module",
   "main": "dist/index.cjs",

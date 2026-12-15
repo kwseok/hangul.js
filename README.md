@@ -117,6 +117,16 @@ pnpm run typecheck # 타입 검사
 pnpm run dev    # watch 모드
 ```
 
+## 배포
+
+GitHub Release를 publish하면 [Release 워크플로우](.github/workflows/release.yml)가 npm에 자동으로 배포합니다.
+
+1. `package.json`의 `version`을 올려 master에 머지합니다 (예: `0.3.1`).
+2. GitHub에서 `v0.3.1` 태그로 Release를 만들고 publish합니다.
+3. 태그와 `package.json` 버전이 다르면 배포가 중단됩니다. `-`가 들어간 프리릴리스 태그(예: `v0.4.0-beta.1`)는 `next` 태그로 배포됩니다.
+
+npm 인증은 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers)을 사용하므로 토큰이 필요 없습니다. 최초 1회 npmjs.com의 패키지 Settings → Trusted Publisher에서 GitHub Actions, 저장소 `kwseok/hangul.js`, 워크플로우 파일 `release.yml`을 등록해야 합니다.
+
 ## 라이선스
 
 MIT
