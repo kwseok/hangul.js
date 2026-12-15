@@ -237,6 +237,24 @@ describe('formatNumber', () => {
     expect(formatNumber(1000000000000)).toBe('일조')
   })
 
+  it('경 이상의 큰 단위를 변환한다', () => {
+    expect(formatNumber('10000000000000000')).toBe('일경')
+    expect(formatNumber('100000000000000000000')).toBe('일해')
+    expect(formatNumber('123400000000000000000000')).toBe('천이백삼십사해')
+    expect(formatNumber('1' + '0'.repeat(68))).toBe('일무량대수')
+    expect(formatNumber('9'.repeat(72))).toMatch(/^구천구백구십구무량대수/)
+  })
+
+  it('지원 범위를 넘는 숫자는 그대로 반환한다', () => {
+    const tooLarge = '1' + '0'.repeat(72)
+    expect(formatNumber(tooLarge)).toBe(tooLarge)
+  })
+
+  it('bigint를 처리한다', () => {
+    expect(formatNumber(100000000000000000000n)).toBe('일해')
+    expect(formatNumber(12345n)).toBe('일만이천삼백사십오')
+  })
+
   it('중간에 0이 포함된 숫자를 변환한다', () => {
     expect(formatNumber(1001)).toBe('천일')
     expect(formatNumber(10010)).toBe('일만십')

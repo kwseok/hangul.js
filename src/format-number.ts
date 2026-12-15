@@ -3,8 +3,11 @@ import LARGE_NUMBERS from './vars/large-numbers'
 
 /**
  * 숫자를 한글형식으로 바꿔준다
+ *
+ * `Number.MAX_SAFE_INTEGER`보다 큰 수는 정밀도가 손실되므로 문자열이나 bigint로 전달한다.
+ * 지원 범위(무량대수, 10^72 미만)를 넘거나 0 이상의 정수가 아니면 입력을 그대로 문자열로 반환한다.
  */
-export default function formatNumber(number: string | number, delimiter?: string): string {
+export default function formatNumber(number: string | number | bigint, delimiter?: string): string {
   if (typeof number === 'undefined') {
     throw new TypeError("'number' is undefined")
   }
@@ -22,6 +25,9 @@ export default function formatNumber(number: string | number, delimiter?: string
   if (numStr.length === 1) {
     return NUMBERS[parseInt(numStr.charAt(0))]
   }
+  if (numStr.length > (LARGE_NUMBERS[1].length + 1) * 4) {
+    return numStr
+  }
   const splitedNumbers = numStr.split('').map((a) => parseInt(a))
   const reversedNumbers = splitedNumbers.reverse()
   const groupedNumbers: number[][] = []
@@ -37,7 +43,7 @@ export default function formatNumber(number: string | number, delimiter?: string
           return hnum + unit
         })
         .reduce((a, b) => b + a)
-      const lunit = i > 0 && hnums.length > 0 ? LARGE_NUMBERS[1][(i - 1) % 4] : ''
+      const lunit = i > 0 && hnums.length > 0 ? LARGE_NUMBERS[1][i - 1] : ''
       return hnums + lunit
     })
     .filter((a) => a.length > 0)
