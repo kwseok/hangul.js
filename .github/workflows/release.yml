@@ -1,0 +1,48 @@
+name: Release
+
+# GitHub에서 Release를 publish하면(태그 예: v0.3.1) npm에 배포한다.
+# npm 인증은 Trusted Publishing(OIDC)을 사용하므로 NPM_TOKEN 시크릿이 필요 없다.
+# npmjs.com 패키지 설정에서 이 저장소의 release.yml을 Trusted Publisher로 등록해야 한다.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Trusted Publishing에는 npm 11.5.1 이상이 필요하다 (Node 24에 포함)
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: 태그와 package.json 버전 일치 확인
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::태그($GITHUB_REF_NAME)와 package.json 버전($VERSION)이 다릅니다."
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - run: pnpm run build
+
+      - name: npm 배포
+        run: |
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            npm publish --tag next
+          else
+            npm publish
+          fi
